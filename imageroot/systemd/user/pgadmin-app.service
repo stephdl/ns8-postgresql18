@@ -22,8 +22,8 @@ ExecStartPre=-runagent discover-smarthost
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/pgadmin-app.pid \
     --cidfile %t/pgadmin-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/postgresql.pod-id --replace -d --name  pgadmin-app \
-    --volume pgadmin-data:/var/lib/pgadmin:Z \
-    --volume ./config_server.json:/pgadmin4/config_server.json:Z \
+    --volume pgadmin-data:/var/lib/pgadmin:z \
+    --volume ./config_server.json:/pgadmin4/config_server.json:z \
     --volume socket:/var/run/postgresql:z \
     --env 'PGADMIN_DEFAULT_EMAIL=admin@nethserver.org' \
     --env 'PGADMIN_DEFAULT_PASSWORD=Nethesis,1234' \
