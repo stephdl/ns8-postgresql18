@@ -26,9 +26,9 @@ podman run \
     --rm \
     --interactive \
     --network=none \
-    --volume=./restore:/docker-entrypoint-initdb.d/:Z \
-    --volume=pgdata:/var/lib/postgresql:Z \
-    --volume=./postgresql.pg_dump:/tmp/postgresql.pg_dump:Z \
+    --volume=./restore:/docker-entrypoint-initdb.d/:z \
+    --volume=pgdata:/var/lib/postgresql:z \
+    --volume=./postgresql.pg_dump:/tmp/postgresql.pg_dump:z \
     --replace --name=restore_db \
     --env POSTGRES_USER=postgres \
     --env POSTGRES_PASSWORD=Nethesis,1234 \

@@ -21,7 +21,7 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/postgresql-app.pid \
     --cidfile %t/postgresql-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/postgresql.pod-id --replace -d --name postgresql-app \
     --env-file=%S/state/environment \
-    --volume pgdata:/var/lib/postgresql:Z \
+    --volume pgdata:/var/lib/postgresql:z \
     --volume socket:/var/run/postgresql:z \
     --env POSTGRES_USER=postgres \
     --env POSTGRES_PASSWORD=${POSTGRES_PASSWORD} \
