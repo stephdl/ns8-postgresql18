@@ -1,5 +1,6 @@
 {
   "name": "PostgreSQL v18",
+  "upstream_name": "PostgreSQL and pgAdmin versions set automatically",
   "description": {
     "en": "PostgreSQL v18 is a free and open-source relational database management system",
     "fr": "PostgreSQL v18 est un système de gestion de base de données relationnelle libre et open source",

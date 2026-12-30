@@ -17,6 +17,22 @@ reponame="v18postgresql"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.37.0
+pgadmin_image="docker.io/dpage/pgadmin4:9.20"
+postgresql_image="docker.io/postgres:18.7-bookworm"
+
+# Print the version of an image, without a variant such as -alpine
+image_version() {
+    local tag="${1##*:}"
+    echo "${tag%%-*}"
+}
+
+# Write the upstream version in metadata.json for the About page, put the file back on exit
+metadata_backup=$(mktemp)
+cp ui/public/metadata.json "${metadata_backup}"
+trap 'cp "${metadata_backup}" ui/public/metadata.json; rm -f "${metadata_backup}"' EXIT
+jq --arg postgresql "$(image_version "${postgresql_image}")" --arg pgadmin "$(image_version "${pgadmin_image}")" \
+    '.upstream_name = "PostgreSQL \($postgresql), pgAdmin \($pgadmin)"' \
+    "${metadata_backup}" > ui/public/metadata.json
 
 # Create a new empty container image
 container=$(buildah from scratch)
@@ -43,7 +59,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.authorizations=traefik@node:routeadm" \
     --label="org.nethserver.tcp-ports-demand=2" \
     --label="org.nethserver.rootfull=0" \
-    --label="org.nethserver.images=docker.io/dpage/pgadmin4:9.20 docker.io/postgres:18.7-bookworm" \
+    --label="org.nethserver.images=${pgadmin_image} ${postgresql_image}" \
     --label="org.nethserver.min-core=3.20.1" \
     "${container}"
 # Commit the image
