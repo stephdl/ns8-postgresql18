@@ -22,7 +22,14 @@
     "pgadmin_webapp": "Aplicación web de Pgadmin",
     "not_configured": "No configurado",
     "configure": "Configurar",
-    "open_webapp": "Abrir aplicación web"
+    "open_webapp": "Abrir aplicación web",
+    "restart_application": "Reiniciar la aplicación",
+    "restart_module_warning": "¿Seguro que quiere reiniciar {name}? El servicio no estará disponible durante unos instantes.",
+    "go_to_node_details": "Ir a los detalles del nodo",
+    "all_services_running": "Todos los servicios funcionan",
+    "search_images": "Buscar imágenes",
+    "search_volumes": "Buscar volúmenes",
+    "service_failed": "Con fallos"
   },
   "settings": {
     "title": "Configuraciones",
@@ -56,7 +63,8 @@
     "get-name": "Obtener nombre",
     "list-backup-repositories": "Listar repositorios de copias de seguridad",
     "list-backups": "Listar copias de seguridad",
-    "list-installed-modules": "Listar módulos instalados"
+    "list-installed-modules": "Listar módulos instalados",
+    "restart-module": "Reiniciar el módulo"
   },
   "error": {
     "error": "Error",
@@ -68,6 +76,7 @@
     "403": "Operación no autorizada",
     "404": "Recurso no encontrado",
     "cannot_retrieve_module_info": "No se puede recuperar la información del módulo",
-    "cannot_retrieve_installed_modules": "No se pueden recuperar los módulos instalados"
+    "cannot_retrieve_installed_modules": "No se pueden recuperar los módulos instalados",
+    "cannot_retrieve_configuration": "No se puede obtener la configuración"
   }
 }

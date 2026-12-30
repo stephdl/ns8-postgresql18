@@ -22,7 +22,14 @@
     "pgadmin_webapp": "تطبيق الويب Pgadmin",
     "not_configured": "غير مُكوَّن",
     "configure": "تكوين",
-    "open_webapp": "فتح تطبيق الويب"
+    "open_webapp": "فتح تطبيق الويب",
+    "restart_application": "إعادة تشغيل التطبيق",
+    "restart_module_warning": "هل تريد بالتأكيد إعادة تشغيل {name}؟ ستكون الخدمة غير متاحة لفترة وجيزة أثناء إعادة التشغيل.",
+    "go_to_node_details": "الانتقال إلى تفاصيل العقدة",
+    "all_services_running": "جميع الخدمات تعمل",
+    "search_images": "البحث عن الصور",
+    "search_volumes": "البحث عن وحدات التخزين",
+    "service_failed": "فشل"
   },
   "settings": {
     "title": "الإعدادات",
@@ -56,7 +63,8 @@
     "get-name": "الحصول على الاسم",
     "list-backup-repositories": "قائمة مستودعات النسخ الاحتياطي",
     "list-backups": "قائمة النسخ الاحتياطية",
-    "list-installed-modules": "قائمة الوحدات المثبتة"
+    "list-installed-modules": "قائمة الوحدات المثبتة",
+    "restart-module": "إعادة تشغيل الوحدة"
   },
   "error": {
     "error": "خطأ",
@@ -68,6 +76,7 @@
     "403": "العملية غير مصرح بها",
     "404": "المورد غير موجود",
     "cannot_retrieve_module_info": "تعذر استرجاع معلومات الوحدة",
-    "cannot_retrieve_installed_modules": "تعذر استرجاع الوحدات المثبتة"
+    "cannot_retrieve_installed_modules": "تعذر استرجاع الوحدات المثبتة",
+    "cannot_retrieve_configuration": "تعذر استرجاع التكوين"
   }
 }
