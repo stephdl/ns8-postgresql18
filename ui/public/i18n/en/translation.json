@@ -22,7 +22,14 @@
     "pgadmin_webapp": "Pgadmin webapp",
     "not_configured": "Not configured",
     "configure": "Configure",
-    "open_webapp": "Open webapp"
+    "open_webapp": "Open webapp",
+    "restart_application": "Restart application",
+    "restart_module_warning": "Are you sure you want to restart {name}? The service will be briefly unavailable during the restart.",
+    "go_to_node_details": "Go to node details",
+    "all_services_running": "All services are running",
+    "search_images": "Search images",
+    "search_volumes": "Search volumes",
+    "service_failed": "Failed"
   },
   "settings": {
     "title": "Settings",
@@ -40,7 +47,7 @@
     "domain_already_used_in_traefik": "Domain already used in traefik",
     "host_pattern": "Must be a valid fully qualified domain name",
     "host_format": "Must be a valid fully qualified domain name",
-    "password_tips":"Default login and password are 'admin@nethserver.org' and 'Nethesis,1234', change them as soon as possible"
+    "password_tips": "Default login and password are 'admin@nethserver.org' and 'Nethesis,1234', change them as soon as possible"
   },
   "about": {
     "title": "About"
@@ -56,7 +63,8 @@
     "get-name": "Get name",
     "list-backup-repositories": "List backup repositories",
     "list-backups": "List backups",
-    "list-installed-modules": "List installed modules"
+    "list-installed-modules": "List installed modules",
+    "restart-module": "Restart module"
   },
   "error": {
     "error": "Error",
@@ -68,6 +76,7 @@
     "403": "Operation not authorized",
     "404": "Resource not found",
     "cannot_retrieve_module_info": "Cannot retrieve module info",
-    "cannot_retrieve_installed_modules": "Cannot retrieve installed modules"
+    "cannot_retrieve_installed_modules": "Cannot retrieve installed modules",
+    "cannot_retrieve_configuration": "Cannot retrieve configuration"
   }
 }

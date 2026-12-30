@@ -22,7 +22,14 @@
     "pgadmin_webapp": "Pgadmin-Webanwendung",
     "not_configured": "Nicht konfiguriert",
     "configure": "Konfigurieren",
-    "open_webapp": "Webanwendung öffnen"
+    "open_webapp": "Webanwendung öffnen",
+    "restart_application": "Anwendung neu starten",
+    "restart_module_warning": "Möchten Sie {name} wirklich neu starten? Der Dienst ist während des Neustarts kurz nicht verfügbar.",
+    "go_to_node_details": "Zu den Knotendetails",
+    "all_services_running": "Alle Dienste laufen",
+    "search_images": "Images suchen",
+    "search_volumes": "Volumes suchen",
+    "service_failed": "Fehlgeschlagen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -56,7 +63,8 @@
     "get-name": "Name abrufen",
     "list-backup-repositories": "Backup-Repositories auflisten",
     "list-backups": "Backups auflisten",
-    "list-installed-modules": "Installierte Module auflisten"
+    "list-installed-modules": "Installierte Module auflisten",
+    "restart-module": "Modul neu starten"
   },
   "error": {
     "error": "Fehler",
@@ -68,6 +76,7 @@
     "403": "Operation nicht autorisiert",
     "404": "Ressource nicht gefunden",
     "cannot_retrieve_module_info": "Modulinformationen können nicht abgerufen werden",
-    "cannot_retrieve_installed_modules": "Installierte Module können nicht abgerufen werden"
+    "cannot_retrieve_installed_modules": "Installierte Module können nicht abgerufen werden",
+    "cannot_retrieve_configuration": "Konfiguration kann nicht abgerufen werden"
   }
 }
