@@ -30,7 +30,6 @@
     "save": "Gorde",
     "pgadmin_fqdn": "pgadmin ostalaritza izena (FQDN)",
     "lets_encrypt": "LE ziurtagiria eskatu",
-    "http_to_https": "HTTPS indartu",
     "enabled": "Aktibatuta",
     "disabled": "Desaktibatuta",
     "advanced": "Aurreratua",

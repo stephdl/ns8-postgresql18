@@ -52,20 +52,6 @@
                 $t("settings.enabled")
               }}</template>
             </cv-toggle>
-            <cv-toggle
-              value="httpToHttps"
-              :label="$t('settings.http_to_https')"
-              v-model="isHttpToHttpsEnabled"
-              :disabled="loading.getConfiguration || loading.configureModule"
-              class="mg-bottom"
-            >
-              <template slot="text-left">{{
-                $t("settings.disabled")
-              }}</template>
-              <template slot="text-right">{{
-                $t("settings.enabled")
-              }}</template>
-            </cv-toggle>
             <!-- advanced options -->
             <cv-accordion ref="accordion" class="maxwidth mg-bottom">
               <cv-accordion-item :open="toggleAccordion[0]">
@@ -145,7 +131,6 @@ export default {
       urlCheckInterval: null,
       host: "",
       isLetsEncryptEnabled: false,
-      isHttpToHttpsEnabled: true,
       tcp_port_pgsql: 5432,
       loading: {
         getConfiguration: false,
@@ -156,7 +141,6 @@ export default {
         configureModule: "",
         host: "",
         lets_encrypt: "",
-        http2https: "",
       },
     };
   },
@@ -223,7 +207,6 @@ export default {
       const config = taskResult.output;
       this.host = config.host;
       this.isLetsEncryptEnabled = config.lets_encrypt;
-      this.isHttpToHttpsEnabled = config.http2https;
       this.tcp_port_pgsql = config.tcp_port_pgsql;
 
       this.loading.getConfiguration = false;
@@ -291,7 +274,6 @@ export default {
           data: {
             host: this.host,
             lets_encrypt: this.isLetsEncryptEnabled,
-            http2https: this.isHttpToHttpsEnabled,
           },
           extra: {
             title: this.$t("settings.instance_configuration", {
