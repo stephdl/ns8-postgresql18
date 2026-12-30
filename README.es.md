@@ -16,7 +16,7 @@ simple archivo SQL y no está ligado a una versión principal. Para pasar de `ns
 o de `ns8-postgresql16` a este módulo, haga una copia de seguridad de la instancia antigua,
 instale este módulo y restaure la copia en él.
 
-Nota para los mantenedores: a partir de PostgreSQL 18, la imagen original trasladó
+Nota para los mantenedores: a partir de PostgreSQL 18, la imagen upstream trasladó
 `PGDATA` a `/var/lib/postgresql/18/docker` y su volumen a
 `/var/lib/postgresql`. El volumen `pgdata` se monta en consecuencia y no debe
 montarse en `/var/lib/postgresql/data`, a diferencia de los módulos v14 y v16.
@@ -40,8 +40,9 @@ Supongamos que la instancia de postgresql se llama `v18postgresql1`.
 
 Ejecute `configure-module` con los siguientes parámetros:
 - `host`: un nombre de dominio completo para la aplicación pgadmin
-- `http2https`: activa o desactiva la redirección de HTTP a HTTPS (true/false)
 - `lets_encrypt`: activa o desactiva el certificado de Let's Encrypt (true/false). Siempre queda desactivado después de una clonación, un traslado o una restauración, porque el DNS puede seguir apuntando al otro nodo.
+
+HTTP siempre se redirige a HTTPS.
 
 
 Ejemplo:
@@ -50,7 +51,6 @@ Ejemplo:
 api-cli run configure-module --agent module/v18postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -160,8 +160,8 @@ Después, desde este directorio:
 
     run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/v18postgresql:latest
 
-Añada `RUN_UI_TESTS=true` para ejecutar también los casos con la etiqueta `ui`, que capturan las
-páginas del módulo en cluster-admin, en `tests/outputs/browser/screenshot/`.
+Añada `RUN_UI_TESTS=true` para ejecutar también los casos con la etiqueta `ui`, que hacen capturas de las
+páginas del módulo en cluster-admin y las guardan en `tests/outputs/browser/screenshot/`.
 
 Las pruebas están hechas con [Robot Framework](https://robotframework.org/)
 

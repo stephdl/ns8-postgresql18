@@ -30,7 +30,6 @@
     "save": "حفظ",
     "pgadmin_fqdn": "اسم مضيف pgadmin (FQDN)",
     "lets_encrypt": "طلب شهادة LE",
-    "http_to_https": "فرض HTTPS",
     "enabled": "مفعل",
     "disabled": "غير مفعل",
     "advanced": "متقدم",

@@ -16,7 +16,7 @@ fichier SQL, qui n'est pas lié à une version majeure. Pour passer de `ns8-post
 de `ns8-postgresql16` à ce module, sauvegardez l'ancienne instance, installez celui-ci, puis
 restaurez la sauvegarde dessus.
 
-Note pour les mainteneurs : à partir de PostgreSQL 18, l'image d'origine a déplacé
+Note pour les mainteneurs : à partir de PostgreSQL 18, l'image amont a déplacé
 `PGDATA` vers `/var/lib/postgresql/18/docker` et son volume vers
 `/var/lib/postgresql`. Le volume `pgdata` est monté en conséquence et ne doit pas
 être monté sur `/var/lib/postgresql/data`, contrairement aux modules v14 et v16.
@@ -40,8 +40,9 @@ Supposons que l'instance postgresql s'appelle `v18postgresql1`.
 
 Lancez `configure-module` avec les paramètres suivants :
 - `host` : un nom de domaine complet pour l'application pgadmin
-- `http2https` : active ou désactive la redirection de HTTP vers HTTPS (true/false)
 - `lets_encrypt` : active ou désactive le certificat Let's Encrypt (true/false). Il est toujours désactivé après un clonage, un déplacement ou une restauration, car le DNS peut encore pointer vers l'autre nœud.
+
+HTTP est toujours redirigé vers HTTPS.
 
 
 Exemple :
@@ -50,7 +51,6 @@ Exemple :
 api-cli run configure-module --agent module/v18postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -90,7 +90,7 @@ Vous pouvez utiliser la commande suivante pour vous connecter :
 
 Voici ce que signifie chaque partie de la commande :
 
-`IP_of_Node` : l'adresse IP WireGuard interne du nœud qui exécute le conteneur, par exemple 10.5.4.1. Cette adresse n'est accessible que dans le cluster NS8, et pas depuis l'extérieur. Le port associé n'est pas ouvert dans le pare-feu, la communication est donc limitée au réseau interne.
+`IP_of_Node` : l'adresse IP WireGuard interne du nœud qui exécute le conteneur, par exemple 10.5.4.1. Cette adresse n'est accessible qu'à l'intérieur du cluster NS8 et reste injoignable depuis l'extérieur. Le port associé n'est pas ouvert dans le pare-feu, la communication est donc limitée au réseau interne.
 
 `${TCP_PORT_PGSQL}` : cette variable d'environnement représente le port TCP de PostgreSQL. Elle est configurée dans le module et visible sur la page Paramètres, dans le menu Avancé.
 
@@ -160,8 +160,8 @@ Puis, depuis ce répertoire :
 
     run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/v18postgresql:latest
 
-Ajoutez `RUN_UI_TESTS=true` pour exécuter aussi les tests marqués `ui`, qui capturent les
-pages du module dans cluster-admin, dans `tests/outputs/browser/screenshot/`.
+Ajoutez `RUN_UI_TESTS=true` pour exécuter aussi les tests marqués `ui`, qui font des captures
+des pages du module dans cluster-admin et les enregistrent dans `tests/outputs/browser/screenshot/`.
 
 Les tests sont écrits avec [Robot Framework](https://robotframework.org/)
 

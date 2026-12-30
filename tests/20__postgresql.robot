@@ -5,6 +5,13 @@ Library    SSHLibrary
 Check if posgresql works as expected
     Wait Until Keyword Succeeds    20 times    3 seconds    Ping postgresql
 
+Check if HTTP is redirected to HTTPS
+    ${output}  ${rc} =    Execute Command
+    ...    curl -s -o /dev/null -w '\%{redirect_url}' -H 'Host: postgresql.domain.org' http://127.0.0.1/login
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    Should Start With    ${output}    https://postgresql.domain.org/
+
 Check if the database answers
     # pgAdmin serving its login page says nothing about the engine behind it.
     # The container may still be coming up when the page already answers, so
@@ -50,7 +57,7 @@ Check if the services are running
 Check if a configuration without the host is refused
     # The agent exits 10 on a JSON Schema input validation failure
     ${errors}  ${rc} =    Execute Command
-    ...    api-cli run module/${module_id}/configure-module --data '{"http2https":true,"lets_encrypt":false}'
+    ...    api-cli run module/${module_id}/configure-module --data '{"lets_encrypt":false}'
     ...    return_rc=True
     Should Be Equal As Integers    ${rc}  10
     # A missing required field is reported on the whole object, and the field

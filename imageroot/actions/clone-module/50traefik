@@ -12,6 +12,5 @@ configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='conf
     # Off in a copy: the DNS may still point to the other node
     "lets_encrypt": False,
     "host": os.environ["TRAEFIK_HOST"],
-    "http2https": os.environ["TRAEFIK_HTTP2HTTPS"] == "True",
 })
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

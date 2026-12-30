@@ -30,7 +30,6 @@
     "save": "Sauvegarder",
     "pgadmin_fqdn": "Nom d'hôte pgadmin (FQDN)",
     "lets_encrypt": "Demander un certificat LE",
-    "http_to_https": "Forcer HTTPS",
     "enabled": "Activé",
     "disabled": "Désactivé",
     "advanced": "Avancé",
